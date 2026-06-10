@@ -1,0 +1,9 @@
+{
+  "name": "@football-assistant/jest-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/base.ts"
+  }
+}

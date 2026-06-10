@@ -1,0 +1,12 @@
+{
+  "name": "@football-assistant/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/base.ts"
+  },
+  "peerDependencies": {
+    "eslint": "^9"
+  }
+}

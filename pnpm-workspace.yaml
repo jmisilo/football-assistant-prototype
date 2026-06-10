@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+# Allow using any locally installed pnpm without pnpm trying to auto-switch
+# based on the root "packageManager" / "devEngines.packageManager" fields.
+pmOnFail: ignore

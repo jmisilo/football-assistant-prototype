@@ -1,0 +1,23 @@
+{
+  "name": "api",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/dev.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.4",
+    "@orpc/client": "^1.14.5",
+    "@orpc/server": "^1.14.5",
+    "hono": "^4.12.25"
+  },
+  "devDependencies": {
+    "@football-assistant/jest-config": "workspace:*",
+    "@football-assistant/tsconfig": "workspace:*",
+    "drizzle-kit": "^0.31.10",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4"
+  }
+}

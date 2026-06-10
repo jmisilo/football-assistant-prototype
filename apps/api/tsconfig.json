@@ -1,0 +1,11 @@
+{
+  "extends": "@football-assistant/tsconfig/base.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx",
+    "outDir": "./dist"
+  },
+  "exclude": ["node_modules"]
+}

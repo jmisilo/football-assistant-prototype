@@ -1,0 +1,22 @@
+{
+  "name": "@football-assistant/utilities",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./cn": "./src/cn/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "classnames": "^2.5.1",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@football-assistant/tsconfig": "workspace:*",
+    "typescript": "^5.9.3"
+  }
+}
