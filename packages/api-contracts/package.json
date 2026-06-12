@@ -1,0 +1,21 @@
+{
+  "name": "@football-assistant/api-contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@orpc/contract": "^1.14.5",
+    "@football-assistant/schemas": "workspace:*"
+  },
+  "devDependencies": {
+    "@football-assistant/tsconfig": "workspace:*",
+    "typescript": "^5.9.3"
+  }
+}

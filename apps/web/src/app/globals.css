@@ -5,6 +5,12 @@ html {
     scroll-behavior: smooth;
 
     box-sizing: border-box;
+
+    @apply bg-zinc-100;
+}
+
+body {
+    @apply bg-zinc-100;
 }
 
 input:-webkit-autofill {
@@ -24,4 +30,15 @@ input:-webkit-autofill,
 
 ::-webkit-scrollbar {
     display: block;
+}
+
+.football-pitch-svg {
+    display: block;
+    max-height: 100%;
+
+    @apply rounded-2xl;
+}
+
+.football-pitch-svg text {
+    font-family: var(--font-inter-display), sans-serif;
 }

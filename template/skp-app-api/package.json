@@ -1,0 +1,39 @@
+{
+  "name": "api",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/app/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "pnpm --filter @skp/db db:generate",
+    "db:migrate": "pnpm --filter @skp/db db:migrate",
+    "db:prod:migrate": "pnpm --filter @skp/db db:prod:migrate",
+    "db:dev:reset": "neon branches reset development --parent"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1054.0",
+    "@aws-sdk/s3-request-presigner": "^3.1054.0",
+    "@better-auth/expo": "^1.6.11",
+    "@hono/node-server": "^1.19.14",
+    "@orpc/client": "^1.14.3",
+    "@orpc/server": "^1.14.3",
+    "@skp/api-contract": "workspace:*",
+    "@skp/auth": "workspace:*",
+    "@skp/db": "workspace:*",
+    "@skp/env": "workspace:*",
+    "@skp/schemas": "workspace:*",
+    "@skp/types": "workspace:*",
+    "better-auth": "^1.6.11",
+    "hono": "^4.12.23",
+    "pino": "^10.3.1",
+    "resend": "^6.12.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "drizzle-kit": "^0.31.10",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.3"
+  }
+}
