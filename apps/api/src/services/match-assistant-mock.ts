@@ -10,15 +10,13 @@ import type { AskBuildup, AskWorkflowStep } from "@football-assistant/schemas";
  *       that routes arbitrary questions to the StatsBomb services.
  */
 
-/** Workflow steps in emit order. `runMs` is how long each spends "loading". */
-export const MOCK_WORKFLOW_STEPS: (Pick<AskWorkflowStep, "id" | "label" | "icon"> & {
-  runMs: number;
-})[] = [
-  { id: "analyze", label: "Analyzing the query", icon: "task", runMs: 1600 },
-  { id: "locate", label: "Locating the target event", icon: "task", runMs: 1800 },
-  { id: "retrieve", label: "Retrieving the action chain", icon: "task", runMs: 2200 },
-  { id: "build", label: "Building the visualization", icon: "task", runMs: 1800 },
-];
+/** Workflow steps in emit order. Durations are centralized in `ASK_STREAM_TIMINGS`. */
+export const MOCK_WORKFLOW_STEPS = [
+  { id: "analyze", label: "Analyzing the query", icon: "task" },
+  { id: "locate", label: "Locating the target event", icon: "task" },
+  { id: "retrieve", label: "Retrieving the action chain", icon: "task" },
+  { id: "build", label: "Building the visualization", icon: "task" },
+] as const satisfies Pick<AskWorkflowStep, "id" | "label" | "icon">[];
 
 export const MOCK_BUILDUP: AskBuildup = {
   scorer: "Mbappé",

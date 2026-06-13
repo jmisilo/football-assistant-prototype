@@ -72,6 +72,7 @@ const WorkflowStepRow: FC<WorkflowStepRowProps> = ({ step }) => {
   }, [resolved]);
 
   const shownIcon: DisplayedIcon = resolved === "check" && !checkReady ? "spinner" : resolved;
+  const isTextLoading = step.status === "loading" || shownIcon === "spinner";
 
   return (
     <motion.div
@@ -81,7 +82,7 @@ const WorkflowStepRow: FC<WorkflowStepRowProps> = ({ step }) => {
       className="flex items-center gap-1.5"
     >
       <StepIcon icon={shownIcon} />
-      <LoadingText active={shownIcon === "spinner"} className="text-[11.5px] leading-none">
+      <LoadingText active={isTextLoading} className="text-[11.5px] leading-none">
         {step.label}
       </LoadingText>
     </motion.div>

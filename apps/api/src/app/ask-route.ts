@@ -5,13 +5,28 @@ import { MOCK_ANSWER, MOCK_BUILDUP, MOCK_WORKFLOW_STEPS } from "@/services/match
 /** Assistant message shape: text + our custom data parts, fully typed. */
 type ChatMessage = UIMessage<never, AskDataParts>;
 
+const ASK_STREAM_TIMINGS = {
+  initialThinkingMs: 5287,
+  workflowStepMs: {
+    analyze: 1598,
+    locate: 2033,
+    retrieve: 2657,
+    build: 1927,
+  },
+  finalThinkingMs: 3097,
+  buildupDelayAfterBuildMs: 450,
+  workflowSettleMs: 570,
+  answerDelayAfterFinalThinkingMs: 355,
+  answerWordMs: 45,
+} as const;
+
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Streams a mocked AI-SDK UI-message in strict phases:
- *   1. initial reasoning (5s) — blocks until done
+ *   1. initial reasoning — blocks until done
  *   2. tool steps, one at a time
- *   3. final reasoning (3s) — finishes before any text
+ *   3. final reasoning — finishes before any text
  *   4. the answer, streamed word by word
  * Swappable for a streamText() pipeline without touching the client contract.
  */
@@ -24,7 +39,7 @@ export const streamAsk = () => {
         id: "lead",
         data: { id: "lead", label: "Thinking", status: "loading", icon: "brain" },
       });
-      await sleep(5000);
+      await sleep(ASK_STREAM_TIMINGS.initialThinkingMs);
       writer.write({
         type: "data-workflow-step",
         id: "lead",
@@ -39,7 +54,7 @@ export const streamAsk = () => {
           id: step.id,
           data: { id: step.id, label: step.label, status: "loading", icon: step.icon },
         });
-        await sleep(step.runMs);
+        await sleep(ASK_STREAM_TIMINGS.workflowStepMs[step.id]);
         writer.write({
           type: "data-workflow-step",
           id: step.id,
@@ -48,12 +63,12 @@ export const streamAsk = () => {
 
         if (step.id === "build") {
           // Let the "build" check land before the visualization eases in.
-          await sleep(450);
+          await sleep(ASK_STREAM_TIMINGS.buildupDelayAfterBuildMs);
           writer.write({ type: "data-buildup", id: "buildup", data: MOCK_BUILDUP });
         }
 
         // Let the check settle before the next step animates in.
-        await sleep(570);
+        await sleep(ASK_STREAM_TIMINGS.workflowSettleMs);
       }
 
       // 3) Final reasoning — completes before the answer streams.
@@ -62,13 +77,13 @@ export const streamAsk = () => {
         id: "compose",
         data: { id: "compose", label: "Thinking", status: "loading", icon: "brain" },
       });
-      await sleep(3000);
+      await sleep(ASK_STREAM_TIMINGS.finalThinkingMs);
       writer.write({
         type: "data-workflow-step",
         id: "compose",
         data: { id: "compose", label: "Thought for 3 seconds", status: "done", icon: "brain" },
       });
-      await sleep(355);
+      await sleep(ASK_STREAM_TIMINGS.answerDelayAfterFinalThinkingMs);
 
       // 4) Answer, streamed word by word.
       const textId = "answer";
@@ -80,7 +95,7 @@ export const streamAsk = () => {
           id: textId,
           delta: index === 0 ? words[index] : ` ${words[index]}`,
         });
-        await sleep(45);
+        await sleep(ASK_STREAM_TIMINGS.answerWordMs);
       }
       writer.write({ type: "text-end", id: textId });
     },

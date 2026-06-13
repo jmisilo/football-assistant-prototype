@@ -21,35 +21,37 @@ const LoadingText: FC<LoadingTextProps> = ({
   className,
 }) => {
   const [amountOfDots, setAmountOfDots] = useState(0);
+  const running = active || amountOfDots > 0;
 
   useEffect(() => {
-    if (!active) return;
+    if (!running) return;
 
-    const interval = setInterval(() => {
-      setAmountOfDots((prev) => (prev < totalAmountOfDots ? prev + 1 : 0));
+    const timer = setTimeout(() => {
+      setAmountOfDots((prev) => {
+        if (prev < totalAmountOfDots) return prev + 1;
+        return 0;
+      });
     }, ANIMATION_INTERVAL_DURATION);
 
-    return () => clearInterval(interval);
-  }, [active, totalAmountOfDots]);
-
-  const dots = Array.from({ length: totalAmountOfDots }).map((_, index) => (
-    <span
-      key={`dot-${index}`}
-      className={cn("tracking-wide", { "opacity-0": index >= amountOfDots })}
-    >
-      .
-    </span>
-  ));
+    return () => clearTimeout(timer);
+  }, [running, amountOfDots, totalAmountOfDots]);
 
   return (
     <span className={cn("relative inline-flex font-medium text-zinc-500", className)}>
       <span>{children}</span>
-      <span aria-hidden className="tracking-wide opacity-0">
-        {".".repeat(totalAmountOfDots)}
+      <span aria-hidden className="tracking-wide">
+        {Array.from({ length: totalAmountOfDots }).map((_, index) => (
+          <span
+            key={`reserved-dot-${index}`}
+            className={cn({ "opacity-0": !running || index >= amountOfDots })}
+          >
+            .
+          </span>
+        ))}
       </span>
 
       <AnimatePresence initial={false}>
-        {active && (
+        {running && (
           <motion.span
             aria-hidden
             initial={{ opacity: 0 }}
@@ -61,8 +63,7 @@ const LoadingText: FC<LoadingTextProps> = ({
               animationDuration: `${2 * ANIMATION_INTERVAL_DURATION * (totalAmountOfDots + 1)}ms`,
             }}
           >
-            <span>{children}</span>
-            {dots}
+            {children}
           </motion.span>
         )}
       </AnimatePresence>
