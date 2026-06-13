@@ -42,3 +42,32 @@ input:-webkit-autofill,
 .football-pitch-svg text {
     font-family: var(--font-inter-display), sans-serif;
 }
+
+/* Shimmering label used while a workflow step is in progress. */
+.animated-gradient-text {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in oklab, #3f3f46 58%, transparent) 28%,
+        color-mix(in oklab, #3f3f46 58%, transparent) 50%,
+        transparent 72%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation-name: gradient-move;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes gradient-move {
+    0% {
+        background-position: 200% 0%;
+    }
+    100% {
+        background-position: -200% 0%;
+    }
+}

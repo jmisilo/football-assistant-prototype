@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { streamAsk } from "@/app/ask-route";
 import { API_PREFIX, RPC_PREFIX } from "@/app/constants";
 import { logger } from "@/infrastructure/logger";
 import { rpcHandler } from "@/rpc/handler";
@@ -53,6 +54,9 @@ app.use("*", async (c, next) => {
 });
 
 app.get(`${API_PREFIX}/health`, (c) => c.json({ ok: true, ts: Date.now() }));
+
+// Mocked AI match-assistant stream (AI SDK UI-message protocol).
+app.post(`${API_PREFIX}/ask`, () => streamAsk());
 
 app.use(`${RPC_PREFIX}/*`, async (c, next) => {
   const result = await rpcHandler.handle(c.req.raw, {

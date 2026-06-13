@@ -182,7 +182,59 @@ export const PlayerActionsSchema = z.object({
   }),
 });
 
+// --- ask workflow (AI SDK data parts) -------------------------------------
+
+export const AskInputSchema = z.object({
+  question: z.string().min(1),
+});
+
+/**
+ * A single reasoning/tool step shown in the assistant transcript.
+ * `icon: "brain"` stays a brain throughout (thinking); `icon: "task"` flips
+ * from a spinner to a check when `status` becomes "done".
+ */
+export const AskWorkflowStepSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  status: z.enum(["loading", "done"]),
+  icon: z.enum(["brain", "task"]),
+});
+
+/** One on-ball action in a goal buildup chain (StatsBomb 120×80 space). */
+export const AskBuildupActionSchema = z.object({
+  order: z.number(),
+  type: z.enum(["Pass", "Carry", "Shot"]),
+  player: z.string(),
+  jersey: z.number(),
+  startX: z.number(),
+  startY: z.number(),
+  endX: z.number(),
+  endY: z.number(),
+  isGoal: z.boolean(),
+});
+
+export const AskBuildupSchema = z.object({
+  scorer: z.string(),
+  minute: z.number(),
+  playPattern: z.string().optional(),
+  actions: z.array(AskBuildupActionSchema),
+});
+
 // --- Inferred output types ------------------------------------------------
+
+export type AskWorkflowStep = z.infer<typeof AskWorkflowStepSchema>;
+export type AskBuildupAction = z.infer<typeof AskBuildupActionSchema>;
+export type AskBuildup = z.infer<typeof AskBuildupSchema>;
+
+/**
+ * Map of custom AI SDK data-part names → their payload shape. Both the Hono
+ * stream (writer) and the client (`useChat`) wrap this in `UIMessage<…>` so the
+ * data parts stay type-safe end to end. Part types become `data-<key>`.
+ */
+export type AskDataParts = {
+  "workflow-step": AskWorkflowStep;
+  buildup: AskBuildup;
+};
 
 export type MatchData = z.infer<typeof MatchSchema>;
 export type MatchStatsData = z.infer<typeof MatchStatsSchema>;
